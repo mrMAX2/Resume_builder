@@ -23,4 +23,4 @@ In a fresh browser, select the Summary button and fill the Summary textbox. Asse
 
 ## Gotchas
 
-Clear example only removes fields that still exactly match the sample.
+A fresh browser profile starts blank. Refreshing in the same profile restores its saved draft.

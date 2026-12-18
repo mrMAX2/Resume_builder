@@ -16,7 +16,7 @@ Read Live ATS score and expand Scoring breakdown or Match a job description.
 
 Start from the running editor in a fresh browser context.
 
-Choose Clear example on a fresh instance and confirm the score is 1. Fill Contact with a name and email and check that the score increases. Paste AWS in Job description after adding AWS to the résumé and verify the breakdown records a match.
+Open the app in a fresh browser context and confirm the blank draft has a score of 1. Fill Personal details with a name and email and check that the score increases. Paste AWS in Job description after adding AWS to the résumé and verify the breakdown records a match.
 
 ## Gotchas
 

@@ -1,5 +1,5 @@
 import './style.css'
-import { example, sectionText } from './resume'
+import { createBlankResume, sectionText } from './resume'
 import { scoreResume, scoreText } from './scoring'
 import type { Resume, ScoringProfile, Section } from './resume'
 import { customForm, educationLevels, entryLines, forms, profileFields, templates } from './fields'
@@ -11,8 +11,8 @@ const resume: Resume = (() => {
   try {
     const saved = localStorage.getItem(key)
     if (saved) return JSON.parse(saved) as Resume
-  } catch { /* Start with the example if browser storage is unavailable. */ }
-  return structuredClone(example)
+  } catch { /* A blank draft is still available without browser storage. */ }
+  return createBlankResume()
 })()
 const find = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!
 const escaped = (text: string) => text.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!)
@@ -25,7 +25,7 @@ find('#app').innerHTML = `
     </div></header>
   <main><div class="intro"><h1>Résumé builder</h1><p>Build your résumé and check its ATS readiness as you type.</p></div>
     <div class="workspace">
-      <section aria-labelledby="sections-title"><div class="heading"><h2 id="sections-title">Résumé sections</h2><button id="clear" class="link">Clear example</button></div>
+      <section aria-labelledby="sections-title"><div class="heading"><h2 id="sections-title">Résumé sections</h2></div>
         <div id="sections"></div><button class="add" id="add">＋ Add custom section</button>
       </section>
       <div>
@@ -62,10 +62,7 @@ const resumeContent = document.createElement('div')
 new ResizeObserver(() => requestAnimationFrame(() => sizePages(preview))).observe(preview)
 const expanded = new Set<string>()
 const job = find<HTMLTextAreaElement>('#job')
-const clear = find<HTMLButtonElement>('#clear')
 const formFor = (id: string) => id.startsWith('custom-') ? customForm : forms[id]
-const sample = (section: Section) => example.sections.some(original => original.id === section.id
-  && Boolean(sectionText(section)) && sectionText(original) === sectionText(section))
 const template = find<HTMLFieldSetElement>('.template-picker')
 if (!template.querySelector(':checked')) find<HTMLInputElement>('[name="template"][value="classic"]').checked = true
 const appearance = find<HTMLSelectElement>('#appearance')
@@ -215,7 +212,6 @@ function renderResult() {
       ${section.body.trim() ? `<p class="resume-entry">${escaped(section.body.trim())}</p>` : ''}${entries}</section>`
   }).join('')
   renderPages(resumeContent, preview)
-  clear.hidden = !resume.sections.some(sample)
 }
 
 function save() {
@@ -312,19 +308,6 @@ find('#add').addEventListener('click', () => {
   renderEditor()
   save()
   find(`[data-id="${id}"] input`).focus()
-})
-
-clear.addEventListener('click', () => {
-  for (const section of resume.sections) {
-    if (sample(section)) {
-      section.body = ''
-      delete section.entries
-    }
-  }
-  expanded.add('contact')
-  renderEditor()
-  save()
-  find('[data-id="contact"] input').focus()
 })
 
 job.value = resume.job

@@ -7,7 +7,7 @@ description: Drive the Resume Studio web editor in a fresh browser and verify sc
 
 ## Launch
 
-From the project root run `npm.cmd ci` and `npm.cmd run build`. Start `npm.cmd run dev -- --host 127.0.0.1 --port 4173 --strictPort` in its own command session. Wait for Vite to report the local URL. A fresh browser context opens with the example résumé and needs no login.
+From the project root run `npm.cmd ci` and `npm.cmd run build`. Start `npm.cmd run dev -- --host 127.0.0.1 --port 4173 --strictPort` in its own command session. Wait for Vite to report the local URL. A fresh browser context opens with a blank résumé and needs no login.
 
 ## Doctor
 
